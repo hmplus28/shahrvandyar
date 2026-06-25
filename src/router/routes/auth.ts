@@ -9,6 +9,14 @@ const routes: RouteRecordRaw[] = [
       title: 'ورود به شهروندیار',
     },
   },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/pages/Register.vue'),
+    meta: {
+      title: 'ثبت نام در شهروندیار',
+    },
+  },
 ]
 
 export default routes
