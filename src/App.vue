@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-
-const route = useRoute()
-
-const layout = computed(() => {
-  const layoutName = (route.meta.layout as string) ?? 'DefaultLayout'
-  return layoutName
-})
+import AppFooter from '@/components/widgets/AppFooter.vue'
+import AppHeader from '@/components/widgets/AppHeader.vue'
+import AppNavbar from '@/components/widgets/AppNavbar.vue'
 </script>
 
 <template>
-  <component :is="layout">
-    <RouterView />
-  </component>
+  <div class="min-h-screen bg-gray-50 font-vazir">
+    <AppHeader />
+    <AppNavbar />
+
+    <main>
+      <RouterView />
+    </main>
+
+    <AppFooter />
+    <PToast />
+  </div>
 </template>
