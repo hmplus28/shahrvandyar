@@ -1,39 +1,19 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-
-import BaseButton from '@/components/base/BaseButton.vue'
-
-const router = useRouter()
-
-function goHome() {
-  router.push({ name: 'index' })
-}
+defineOptions({
+  name: 'ErrorNotFoundPage',
+})
 </script>
 
 <template>
-  <section class="not-found">
-    <h2 class="not-found__code">۴۰۴</h2>
-    <p class="not-found__text">صفحه مورد نظر یافت نشد.</p>
-    <BaseButton @click="goHome">بازگشت به خانه</BaseButton>
-  </section>
+  <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-6">
+    <div class="text-[120px] font-black text-primary-100 tracking-tighter">404</div>
+    <h1 class="text-3xl font-bold text-gray-700 -mt-8 mb-3">صفحه مورد نظر یافت نشد</h1>
+    <p class="text-gray-500 max-w-xs mb-8">
+      متأسفانه صفحه‌ای که به دنبال آن هستید وجود ندارد یا منتقل شده است.
+    </p>
+
+    <router-link to="/">
+      <PButton label="بازگشت به صفحه اصلی" icon="pi pi-home" class="!rounded-2xl" />
+    </router-link>
+  </div>
 </template>
-
-<style scoped>
-.not-found {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.not-found__code {
-  font-size: 4rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.not-found__text {
-  color: var(--color-muted);
-}
-</style>

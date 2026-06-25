@@ -1,4 +1,8 @@
-import type { RouteLocationNormalized, RouteLocationNormalizedLoaded } from 'vue-router'
+import type {
+  RouteLocationNormalized,
+  RouteLocationNormalizedLoaded,
+  RouteLocationRaw,
+} from 'vue-router'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import middleware from './middleware/register'
@@ -13,6 +17,13 @@ type MiddlewareFn = (
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior(_to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+
+    return { top: 0 }
+  },
 })
 
 function runMiddlewareChain(
@@ -35,10 +46,16 @@ function runMiddlewareChain(
 router.beforeEach((to, from, next) => {
   const result = runMiddlewareChain(middleware.beforeEach, to, from)
 
-  if (result && 'redirect' in result) {
-    const redirect = (result as { redirect: string }).redirect
-    next({ path: redirect })
-    return
+  if (result && typeof result === 'object') {
+    if ('redirect' in result) {
+      next({ path: (result as { redirect: string }).redirect })
+      return
+    }
+
+    if ('name' in result || 'path' in result) {
+      next(result as RouteLocationRaw)
+      return
+    }
   }
 
   next()
@@ -52,10 +69,7 @@ router.beforeResolve((to, from, next) => {
 router.afterEach((to, from) => {
   runMiddlewareChain(middleware.afterEach, to, from)
 
-  const title = to.meta.title as string | undefined
-  if (title) {
-    document.title = `${title} | ${import.meta.env.VITE_APP_NAME ?? 'شهروند یار'}`
-  }
+  document.title = (to.meta.title as string) || 'شهروندیار | خدمات هوشمند شهر'
 })
 
 export default router
