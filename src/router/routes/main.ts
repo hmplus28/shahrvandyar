@@ -3,11 +3,10 @@ import type { RouteRecordRaw } from 'vue-router'
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    name: 'index',
+    name: 'home',
     component: () => import('@/pages/Index.vue'),
     meta: {
-      title: 'خانه',
-      layout: 'DefaultLayout',
+      title: 'شهروندیار | خدمات هوشمند شهر',
     },
   },
   {
@@ -16,7 +15,6 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/errors/PageNotFound.vue'),
     meta: {
       title: 'صفحه یافت نشد',
-      layout: 'DefaultLayout',
     },
   },
 ]
