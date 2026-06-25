@@ -1,40 +1,54 @@
 @import './fonts.css';
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --color-primary: #2563eb;
-  --color-text: #1e293b;
-  --color-muted: #64748b;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --radius: 0.5rem;
-  --font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 html {
-  font-family: var(--font-family);
-  color: var(--color-text);
-  background: var(--color-bg);
-  line-height: 1.6;
+  direction: rtl;
 }
 
 body {
-  min-height: 100vh;
+  font-family:
+    'Vazirmatn',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
 }
 
-a {
-  color: var(--color-primary);
-  text-decoration: none;
+.nav-blue {
+  background-color: #1e3a8a;
 }
 
-a:hover {
-  text-decoration: underline;
+.service-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.p-button {
+  font-family: inherit;
+}
+
+.p-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.p-inputtext {
+  font-family: inherit;
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link {
+  font-weight: 600;
 }
