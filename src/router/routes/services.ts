@@ -9,6 +9,14 @@ const routes: RouteRecordRaw[] = [
       title: 'ثبت درخواست‌های شهرسازی',
     },
   },
+  {
+    path: '/payments',
+    name: 'payments',
+    component: () => import('@/pages/Payments.vue'),
+    meta: {
+      title: 'پرداخت عوارض',
+    },
+  },
 ]
 
 export default routes
