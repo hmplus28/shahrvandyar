@@ -1,66 +1,91 @@
 <template>
-  <footer class="bg-primary-900 text-white/90 pt-12 pb-8 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+  <footer class="footer-bg mt-12 text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
-              <span class="font-bold">ش</span>
-            </div>
-            <span class="font-bold text-lg">شهروندیار</span>
-          </div>
-          <p class="text-sm text-white/70 leading-relaxed">
-            سامانه یکپارچه خدمات شهری هوشمند برای شهروندان. پرداخت عوارض، درخواست خدمات شهرسازی و
-            گزارشات مردمی به صورت آنلاین.
+          <h2 class="mb-2 text-4xl font-bold text-brand-teal">شهروندیار</h2>
+          <p class="mb-4 text-lg text-gray-300">خدمتگزار هوشمند شهر</p>
+          <p class="text-sm leading-7 text-gray-400">
+            سامانه «شهروندیار» بستر یکپارچه ارائه خدمات شهرسازی و امور مرتبط با املاک و ساخت‌وساز به
+            شهروندان است. در این سامانه، حفظ حریم خصوصی و امنیت اطلاعات در اولویت قرار داشته و
+            دسترسی به اطلاعات مالکیت و جزئیات املاک صرفاً پس از احراز هویت معتبر و تنها برای مالک
+            امکان‌پذیر است.
           </p>
         </div>
 
         <div>
-          <h4 class="font-semibold mb-4 text-white">دسترسی سریع</h4>
-          <ul class="space-y-2 text-sm">
+          <h3 class="mb-4 text-lg font-bold">خدمات سامانه</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
             <li>
-              <router-link to="/" class="hover:text-white transition">صفحه اصلی</router-link>
+              <router-link to="/map" class="transition hover:text-brand-teal">نقشه</router-link>
             </li>
             <li>
-              <router-link to="/login" class="hover:text-white transition"
-                >ورود به سامانه</router-link
+              <router-link to="/requests" class="transition hover:text-brand-teal"
+                >ثبت درخواست‌های شهرسازی</router-link
               >
             </li>
-            <li><a href="#" class="hover:text-white transition">ثبت درخواست شهرسازی</a></li>
-            <li><a href="#" class="hover:text-white transition">پرداخت عوارض</a></li>
+            <li>
+              <router-link to="/payments" class="transition hover:text-brand-teal"
+                >پرداخت عوارض</router-link
+              >
+            </li>
+            <li>
+              <router-link to="/reports" class="transition hover:text-brand-teal"
+                >گزارش مردمی</router-link
+              >
+            </li>
+            <li>
+              <router-link to="/verify" class="transition hover:text-brand-teal"
+                >تصدیق گواهی</router-link
+              >
+            </li>
+            <li>
+              <router-link to="/self-declare" class="transition hover:text-brand-teal"
+                >خوداظهاری</router-link
+              >
+            </li>
+            <li><a href="#" class="transition hover:text-brand-teal">کیف ملک</a></li>
+            <li><a href="#" class="transition hover:text-brand-teal">پیام‌ها و ابلاغیه‌ها</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-semibold mb-4 text-white">خدمات</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#" class="hover:text-white transition">گزارش مردمی (۱۳۷)</a></li>
-            <li><a href="#" class="hover:text-white transition">درخواست پروانه ساخت</a></li>
-            <li><a href="#" class="hover:text-white transition">پرداخت عوارض نوسازی</a></li>
-            <li><a href="#" class="hover:text-white transition">رهگیری فیش</a></li>
+          <h3 class="mb-4 text-lg font-bold">لینک های مفید</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+              سازمان مناطق آزاد ایران
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+              منطقه آزاد چابهار
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+              شورای عالی مناطق آزاد
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+              پایگاه خبری مناطق آزاد
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+              سازمان سرمایه گذاری و کمک های اقتصادی و فنی
+            </li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-semibold mb-4 text-white">تماس با ما</h4>
-          <div class="space-y-2 text-sm">
-            <div class="flex items-center gap-2">
-              <i class="pi pi-phone"></i>
-              <span>۰۵۴۳-۳۱۲۷۰۰</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i class="pi pi-envelope"></i>
-              <span>info@shahrvandyar.ir</span>
-            </div>
-            <div class="text-xs text-white/60 mt-2">پشتیبانی: شنبه تا چهارشنبه ۸ تا ۱۶</div>
-          </div>
+          <h3 class="mb-4 text-lg font-bold">تماس با ما</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li>۰۵۴۳۵۳۱۲۰۰</li>
+            <li>۳۰۰۵۰۱۵</li>
+            <li>۰۵۴۳۵۳۱۲۲۲۹</li>
+            <li>info@cfzo.ir</li>
+            <li>شورای عالی مناطق آزاد</li>
+            <li>شناسه ملی سازمان: ۱۰۱۰۰۴۰۲۰۰</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="border-t border-white/20 mt-10 pt-6 text-center text-xs text-white/60">
-        © {{ new Date().getFullYear() }} شهروندیار - تمامی حقوق محفوظ است. |
-        <span class="hover:text-white cursor-pointer">حریم خصوصی</span> |
-        <span class="hover:text-white cursor-pointer">شرایط استفاده</span>
       </div>
     </div>
   </footer>
