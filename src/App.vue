@@ -5,7 +5,7 @@ import AppNavbar from '@/components/widgets/AppNavbar.vue'
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 font-vazir">
+  <div class="min-h-screen font-vazir">
     <AppHeader />
     <AppNavbar />
 
