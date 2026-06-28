@@ -4,51 +4,102 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  direction: rtl;
+@layer base {
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply font-vazir text-slate-800 antialiased;
+    background-color: #f0f4f8;
+  }
 }
 
-body {
-  font-family:
-    'Vazirmatn',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-}
+@layer components {
+  .nav-bg {
+    background-color: #0a2e5c;
+  }
 
-.nav-blue {
-  background-color: #1e3a8a;
-}
+  .section-title-bg {
+    background-color: #2a9d8f;
+  }
 
-.service-card {
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
+  .footer-bg {
+    background-color: #0a2e5c;
+  }
 
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1);
-}
+  .card-hover {
+    @apply transition-all duration-300;
+  }
 
-.p-button {
-  font-family: inherit;
-}
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
 
-.p-card {
-  border-radius: 12px;
-  overflow: hidden;
-}
+  .icon-box {
+    width: 120px;
+    height: 120px;
+  }
 
-.p-inputtext {
-  font-family: inherit;
-}
+  .sub-item {
+    @apply transition-colors duration-200;
+  }
 
-.p-accordion .p-accordion-header .p-accordion-header-link {
-  font-weight: 600;
+  .sub-item:hover {
+    background-color: #f8fafc;
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .accordion-content.open {
+    max-height: 500px;
+  }
+
+  .chevron-icon {
+    @apply transition-transform duration-300;
+  }
+
+  .chevron-icon.open {
+    transform: rotate(180deg);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .show-more-btn {
+    background-color: #e8f5f0;
+    color: #2a9d8f;
+  }
+
+  .show-more-btn:hover {
+    background-color: #d4ede5;
+  }
+
+  .search-input {
+    direction: rtl;
+  }
+
+  .p-button,
+  .p-inputtext {
+    font-family: inherit;
+  }
+
+  .p-card {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .p-accordion .p-accordion-header .p-accordion-header-link {
+    font-weight: 600;
+  }
 }

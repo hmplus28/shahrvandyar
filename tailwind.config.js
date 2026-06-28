@@ -4,6 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          navy: '#0a2e5c',
+          teal: '#2a9d8f',
+          'teal-dark': '#238b7e',
+          blue: '#1a6fa0',
+          orange: '#e8943a',
+          slate: '#1a3a5c',
+        },
         primary: {
           50: '#eff6ff',
           100: '#dbeafe',
@@ -16,13 +24,9 @@ export default {
           800: '#1e40af',
           900: '#1e3a8a',
         },
-        secondary: {
-          500: '#14b8a6',
-          600: '#0d9488',
-        },
       },
       fontFamily: {
-        vazir: ['Vazirmatn', 'sans-serif'],
+        vazir: ['Vazirmatn', 'Tahoma', 'sans-serif'],
       },
     },
   },
