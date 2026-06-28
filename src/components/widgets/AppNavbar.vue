@@ -1,54 +1,39 @@
 <script setup lang="ts">
-const navItems = [
-  {
-    label: 'نقشه',
-    to: '/map',
-    icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
-  },
-  {
-    label: 'ثبت درخواست',
-    to: '/requests',
-    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-  },
-  {
-    label: 'پرداخت عوارض',
-    to: '/payments',
-    icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z',
-  },
-  {
-    label: 'تصدیق گواهی',
-    to: '/verify',
-    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-  },
-  {
-    label: 'خوداظهاری',
-    to: '/self-declare',
-    icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
-  },
-  {
-    label: 'گزارش مردمی',
-    to: '/reports',
-    icon: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z',
-  },
-]
+import { ref } from 'vue'
+
+const navItems = ref([
+  { label: 'نقشه', path: '/map', icon: 'pi pi-map' },
+  { label: 'ثبت درخواست', path: '/requests', icon: 'pi pi-file-edit' },
+  { label: 'پرداخت عوارض', path: '/payments', icon: 'pi pi-credit-card' },
+  { label: 'تصدیق گواهی', path: '/verify', icon: 'pi pi-verified' },
+  { label: 'خوداظهاری', path: '/self-declare', icon: 'pi pi-user-edit' },
+  { label: 'گزارش مردمی', path: '/reports', icon: 'pi pi-megaphone' },
+])
 </script>
 
 <template>
-  <nav class="nav-bg text-white">
-    <div class="mx-auto max-w-7xl px-4">
-      <div class="flex items-center justify-end gap-8 overflow-x-auto py-3 text-sm">
-        <router-link
-          v-for="item in navItems"
-          :key="item.to"
-          :to="item.to"
-          class="flex shrink-0 items-center gap-1.5 whitespace-nowrap transition hover:text-brand-teal"
-          active-class="!text-brand-teal font-medium"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="item.icon" />
-          </svg>
-          <span>{{ item.label }}</span>
-        </router-link>
+  <nav class="nav-blue text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-12 items-center justify-between text-sm">
+        <div class="flex items-center gap-x-1 overflow-x-auto">
+          <router-link
+            v-for="item in navItems"
+            :key="item.path"
+            :to="item.path"
+            class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2 transition-colors hover:bg-white/10"
+            active-class="bg-white/15 font-medium"
+          >
+            <i :class="item.icon"></i>
+            <span>{{ item.label }}</span>
+          </router-link>
+        </div>
+
+        <div class="hidden items-center gap-2 text-xs lg:flex">
+          <div class="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
+            <i class="pi pi-map-marker"></i>
+            <span>نقشه</span>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
