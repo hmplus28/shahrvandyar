@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useFaqAccordion } from '@/composables/useFaqAccordion'
+import { ref } from 'vue'
 
-const { openIndex, toggle } = useFaqAccordion(0)
+const openIndex = ref(-1)
 
 const faqItems = [
   {
@@ -22,18 +22,18 @@ const faqItems = [
     answer: 'برای شروع ساخت‌وساز باید از بخش «پیش از ساخت» درخواست «صدور پروانه» را ثبت نمایید.',
   },
 ]
+
+function toggleFaq(index: number) {
+  openIndex.value = openIndex.value === index ? -1 : index
+}
 </script>
 
 <template>
   <section class="mx-auto max-w-4xl px-4 py-12">
     <div class="mb-8 flex items-center">
-      <div
-        class="h-px flex-1 bg-gradient-to-l from-transparent via-brand-teal to-transparent"
-      ></div>
-      <h2 class="mx-4 text-2xl font-bold text-brand-teal">سوالات متداول</h2>
-      <div
-        class="h-px flex-1 bg-gradient-to-l from-transparent via-brand-teal to-transparent"
-      ></div>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"></div>
+      <h2 class="mx-4 text-2xl font-bold text-[#2a9d8f]">سوالات متداول</h2>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"></div>
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
@@ -41,11 +41,11 @@ const faqItems = [
         <button
           type="button"
           class="flex w-full items-center justify-between px-6 py-5 text-right transition hover:bg-gray-50"
-          @click="toggle(index)"
+          @click="toggleFaq(index)"
         >
-          <span class="font-bold text-brand-slate">{{ item.question }}</span>
+          <span class="font-bold text-[#1a3a5c]">{{ item.question }}</span>
           <svg
-            class="chevron-icon h-5 w-5 shrink-0 text-gray-400"
+            class="chevron-icon h-5 w-5 flex-shrink-0 text-gray-400"
             :class="{ open: openIndex === index }"
             fill="none"
             stroke="currentColor"
