@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { commercialMenus } from '@/data/requestMenus'
+
+import RequestListToggle from './RequestListToggle.vue'
+</script>
+
 <template>
   <section class="mx-auto max-w-7xl px-4 py-8">
     <div class="mb-8 flex items-center">
@@ -42,20 +48,7 @@
           <h3 class="text-2xl font-bold whitespace-nowrap text-[#e8943a]">فرآیندهای صنفی</h3>
           <div class="h-px flex-1 bg-[#e8943a]"></div>
         </div>
-        <button
-          type="button"
-          class="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50"
-        >
-          نمایش لیست درخواست‌ها
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </button>
+        <RequestListToggle :items="commercialMenus[0].items" :color="commercialMenus[0].color" />
       </div>
 
       <!-- Commerce -->
@@ -92,20 +85,7 @@
           </h3>
           <div class="h-px flex-1 bg-[#1a3a5c]"></div>
         </div>
-        <button
-          type="button"
-          class="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50"
-        >
-          نمایش لیست درخواست‌ها
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </button>
+        <RequestListToggle :items="commercialMenus[1].items" :color="commercialMenus[1].color" />
       </div>
     </div>
   </section>
