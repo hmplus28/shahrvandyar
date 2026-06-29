@@ -1,10 +1,13 @@
 <template>
-  <div class="min-h-[calc(100vh-200px)] flex items-center justify-center py-10 px-4 bg-gray-50">
+  <div
+    dir="rtl"
+    class="flex min-h-[calc(100vh-200px)] items-center justify-center bg-gray-50 px-4 py-10 font-vazir"
+  >
     <div class="w-full max-w-lg">
-      <div class="flex justify-center mb-8">
+      <div class="mb-8 flex justify-center">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 bg-primary-700 rounded-2xl flex items-center justify-center">
-            <span class="text-white text-3xl font-bold">ش</span>
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700">
+            <span class="text-3xl font-bold text-white">ش</span>
           </div>
           <div>
             <div class="text-2xl font-bold text-primary-800">شهروندیار</div>
@@ -13,11 +16,11 @@
         </div>
       </div>
 
-      <PCard class="shadow-xl border-0 !rounded-3xl overflow-hidden">
+      <Card class="!rounded-3xl overflow-hidden border-0 shadow-xl">
         <template #header>
           <div class="bg-gradient-to-l from-emerald-600 to-teal-700 px-8 py-6 text-white">
             <div class="text-xl font-bold">ایجاد حساب کاربری جدید</div>
-            <div class="text-emerald-100 text-sm mt-1">
+            <div class="mt-1 text-sm text-emerald-100">
               برای دسترسی به خدمات غیرحضوری ثبت نام کنید
             </div>
           </div>
@@ -25,80 +28,101 @@
 
         <div class="p-8">
           <form @submit.prevent="handleRegister">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                <label class="mb-1.5 block text-sm font-medium text-gray-700"
                   >نام و نام خانوادگی</label
                 >
-                <PInputText
+                <InputText
                   v-model="form.fullName"
                   placeholder="مثال: علی رضایی"
-                  class="w-full !rounded-2xl"
+                  class="w-full"
+                  :class="{ 'p-invalid': errors.fullName }"
                 />
+                <small v-if="errors.fullName" class="mt-1 block text-xs text-red-500">{{
+                  errors.fullName
+                }}</small>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1.5">کد ملی</label>
-                <PInputText
+                <label class="mb-1.5 block text-sm font-medium text-gray-700">کد ملی</label>
+                <InputText
                   v-model="form.nationalId"
                   placeholder="۱۰ رقم بدون خط تیره"
-                  class="w-full !rounded-2xl"
+                  class="w-full"
                   maxlength="10"
+                  :class="{ 'p-invalid': errors.nationalId }"
                 />
+                <small v-if="errors.nationalId" class="mt-1 block text-xs text-red-500">{{
+                  errors.nationalId
+                }}</small>
               </div>
             </div>
 
             <div class="mt-5">
-              <label class="block text-sm font-medium text-gray-700 mb-1.5">شماره موبایل</label>
-              <PInputText
+              <label class="mb-1.5 block text-sm font-medium text-gray-700">شماره موبایل</label>
+              <InputText
                 v-model="form.mobile"
                 placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                class="w-full !rounded-2xl"
+                class="w-full"
+                maxlength="11"
+                :class="{ 'p-invalid': errors.mobile }"
               />
+              <small v-if="errors.mobile" class="mt-1 block text-xs text-red-500">{{
+                errors.mobile
+              }}</small>
             </div>
 
-            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1.5">رمز عبور</label>
-                <PPassword
+                <label class="mb-1.5 block text-sm font-medium text-gray-700">رمز عبور</label>
+                <Password
                   v-model="form.password"
                   placeholder="حداقل ۸ کاراکتر"
                   class="w-full"
-                  input-class="!rounded-2xl"
+                  input-class="w-full"
                   toggle-mask
                   :feedback="false"
+                  :class="{ 'p-invalid': errors.password }"
                 />
+                <small v-if="errors.password" class="mt-1 block text-xs text-red-500">{{
+                  errors.password
+                }}</small>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1.5">تکرار رمز عبور</label>
-                <PPassword
+                <label class="mb-1.5 block text-sm font-medium text-gray-700">تکرار رمز عبور</label>
+                <Password
                   v-model="form.confirmPassword"
                   placeholder="تکرار رمز عبور"
                   class="w-full"
-                  input-class="!rounded-2xl"
+                  input-class="w-full"
                   toggle-mask
                   :feedback="false"
+                  :class="{ 'p-invalid': errors.confirmPassword }"
                 />
+                <small v-if="errors.confirmPassword" class="mt-1 block text-xs text-red-500">{{
+                  errors.confirmPassword
+                }}</small>
               </div>
             </div>
 
             <div class="mt-6 flex items-start gap-2 text-sm">
               <input
-                type="checkbox"
                 v-model="form.acceptTerms"
+                type="checkbox"
                 id="terms"
-                class="accent-emerald-600 mt-0.5"
+                class="mt-0.5 accent-emerald-600"
               />
-              <label for="terms" class="text-gray-600 leading-tight cursor-pointer">
+              <label for="terms" class="cursor-pointer leading-tight text-gray-600">
                 با ثبت نام، <a href="#" class="text-emerald-600 underline">شرایط و قوانین</a> و
                 <a href="#" class="text-emerald-600 underline">سیاست حریم خصوصی</a> شهروندیار را
                 می‌پذیرم.
               </label>
             </div>
 
-            <PButton
+            <Button
               type="submit"
               label="ثبت نام و ورود به سامانه"
-              class="w-full mt-6 !rounded-2xl !py-3.5 !bg-emerald-600 hover:!bg-emerald-700 !text-base"
+              class="mt-6 w-full !py-3.5 !text-base"
               :loading="loading"
               :disabled="!form.acceptTerms"
             />
@@ -111,19 +135,23 @@
             >
           </div>
         </div>
-      </PCard>
+      </Card>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useToast } from 'primevue/usetoast'
+import Card from 'primevue/card'
+import InputText from 'primevue/inputtext'
+import Password from 'primevue/password'
+import Button from 'primevue/button'
 
 defineOptions({
   name: 'AuthRegisterPage',
 })
-import { useRouter } from 'vue-router'
-import { useToast } from 'primevue/usetoast'
 
 const router = useRouter()
 const toast = useToast()
@@ -137,27 +165,76 @@ const form = reactive({
   acceptTerms: false,
 })
 
+const errors = reactive({
+  fullName: '',
+  nationalId: '',
+  mobile: '',
+  password: '',
+  confirmPassword: '',
+})
+
 const loading = ref(false)
 
+function validateForm() {
+  let isValid = true
+
+  errors.fullName = ''
+  errors.nationalId = ''
+  errors.mobile = ''
+  errors.password = ''
+  errors.confirmPassword = ''
+
+  if (!form.fullName.trim()) {
+    errors.fullName = 'نام و نام خانوادگی الزامی است'
+    isValid = false
+  }
+
+  if (!form.nationalId) {
+    errors.nationalId = 'کد ملی الزامی است'
+    isValid = false
+  } else if (!/^\d{10}$/.test(form.nationalId)) {
+    errors.nationalId = 'کد ملی باید ۱۰ رقم باشد'
+    isValid = false
+  }
+
+  if (!form.mobile) {
+    errors.mobile = 'شماره موبایل الزامی است'
+    isValid = false
+  } else if (!/^09\d{9}$/.test(form.mobile)) {
+    errors.mobile = 'شماره موبایل نامعتبر است'
+    isValid = false
+  }
+
+  if (!form.password) {
+    errors.password = 'رمز عبور الزامی است'
+    isValid = false
+  } else if (form.password.length < 8) {
+    errors.password = 'رمز عبور باید حداقل ۸ کاراکتر باشد'
+    isValid = false
+  }
+
+  if (!form.confirmPassword) {
+    errors.confirmPassword = 'تکرار رمز عبور الزامی است'
+    isValid = false
+  } else if (form.password !== form.confirmPassword) {
+    errors.confirmPassword = 'رمزهای عبور مطابقت ندارند'
+    isValid = false
+  }
+
+  return isValid
+}
+
 const handleRegister = async () => {
-  if (!form.fullName || !form.nationalId || !form.mobile || !form.password) {
+  if (!validateForm()) {
     toast.add({
       severity: 'warn',
       summary: 'خطا',
-      detail: 'لطفاً تمام فیلدها را پر کنید',
+      detail: 'لطفاً اطلاعات را به درستی وارد کنید',
       life: 3000,
     })
     return
   }
-  if (form.password !== form.confirmPassword) {
-    toast.add({
-      severity: 'error',
-      summary: 'خطا',
-      detail: 'رمزهای عبور مطابقت ندارند',
-      life: 3000,
-    })
-    return
-  }
+
   if (!form.acceptTerms) {
     toast.add({ severity: 'warn', summary: 'توجه', detail: 'لطفاً شرایط را بپذیرید', life: 3000 })
     return
@@ -165,7 +242,6 @@ const handleRegister = async () => {
 
   loading.value = true
 
-  // Simulate API
   setTimeout(() => {
     loading.value = false
     toast.add({
@@ -178,3 +254,19 @@ const handleRegister = async () => {
   }, 1500)
 }
 </script>
+
+<style scoped>
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+.font-vazir {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+:deep(.p-inputtext.p-invalid) {
+  border-color: #ef4444;
+}
+
+:deep(.p-password.p-invalid .p-inputtext) {
+  border-color: #ef4444;
+}
+</style>
