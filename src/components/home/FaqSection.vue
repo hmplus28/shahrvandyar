@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const openIndex = ref(-1)
+const visibleCount = ref(4)
+const showMoreStep = 4
 
 const faqItems = [
   {
@@ -21,10 +23,37 @@ const faqItems = [
     question: 'برای شروع ساخت‌وساز در یک زمین خالی یا کلنگی چه درخواستی ثبت کنم؟',
     answer: 'برای شروع ساخت‌وساز باید از بخش «پیش از ساخت» درخواست «صدور پروانه» را ثبت نمایید.',
   },
+  {
+    question: 'آیا امکان پرداخت اقساطی عوارض وجود دارد؟',
+    answer:
+      'بله، برای برخی از عوارض امکان پرداخت اقساطی وجود دارد. پس از صدور فیش، گزینه پرداخت اقساطی را انتخاب کنید.',
+  },
+  {
+    question: 'چگونه می‌توانم گزارش خرابی یا مشکل شهری را ثبت کنم؟',
+    answer:
+      'از بخش گزارش‌های مردمی (۱۳۷) می‌توانید با ثبت عنوان و توضیحات مشکل، گزارش خود را ارسال کنید و کد رهگیری دریافت نمایید.',
+  },
+  {
+    question: 'آیا امکان پیگیری درخواست‌های قبلی وجود دارد؟',
+    answer:
+      'بله، در بخش «داشبورد من» یا «پیگیری درخواست‌ها» می‌توانید تمام درخواست‌های ثبت شده و وضعیت آن‌ها را مشاهده کنید.',
+  },
+  {
+    question: 'مدت زمان صدور پروانه چقدر است؟',
+    answer:
+      'پس از تکمیل مدارک و پرداخت عوارض مربوطه، معمولاً بین ۷ تا ۱۵ روز کاری زمان نیاز است تا پروانه صادر شود.',
+  },
 ]
+
+const displayedItems = computed(() => faqItems.slice(0, visibleCount.value))
+const hasMore = computed(() => visibleCount.value < faqItems.length)
 
 function toggleFaq(index: number) {
   openIndex.value = openIndex.value === index ? -1 : index
+}
+
+function showMore() {
+  visibleCount.value += showMoreStep
 }
 </script>
 
@@ -38,7 +67,7 @@ function toggleFaq(index: number) {
 
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       <div
-        v-for="(item, index) in faqItems"
+        v-for="(item, index) in displayedItems"
         :key="item.question"
         class="faq-item border-b border-gray-100 last:border-b-0"
       >
@@ -72,10 +101,11 @@ function toggleFaq(index: number) {
         </div>
       </div>
 
-      <div class="p-4">
+      <div v-if="hasMore" class="p-4">
         <button
           type="button"
           class="show-more-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200"
+          @click="showMore"
         >
           مشاهده بیشتر
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
