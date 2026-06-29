@@ -29,7 +29,7 @@ function toggleFaq(index: number) {
 </script>
 
 <template>
-  <section class="mx-auto max-w-4xl px-4 py-12">
+  <section dir="rtl" class="mx-auto max-w-4xl px-4 py-12 font-vazir">
     <div class="mb-8 flex items-center">
       <div class="h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"></div>
       <h2 class="mx-4 text-2xl font-bold text-[#2a9d8f]">سوالات متداول</h2>
@@ -37,10 +37,14 @@ function toggleFaq(index: number) {
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-      <div v-for="(item, index) in faqItems" :key="item.question" class="faq-item">
+      <div
+        v-for="(item, index) in faqItems"
+        :key="item.question"
+        class="faq-item border-b border-gray-100 last:border-b-0"
+      >
         <button
           type="button"
-          class="flex w-full items-center justify-between px-6 py-5 text-right transition hover:bg-gray-50"
+          class="flex w-full items-center justify-between px-6 py-5 text-right transition-colors duration-200 hover:bg-gray-50"
           @click="toggleFaq(index)"
         >
           <span class="font-bold text-[#1a3a5c]">{{ item.question }}</span>
@@ -71,7 +75,7 @@ function toggleFaq(index: number) {
       <div class="p-4">
         <button
           type="button"
-          class="show-more-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition"
+          class="show-more-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200"
         >
           مشاهده بیشتر
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,3 +91,62 @@ function toggleFaq(index: number) {
     </div>
   </section>
 </template>
+
+<style scoped>
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+.font-vazir {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.chevron-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chevron-icon.open {
+  transform: rotate(180deg);
+  color: #2a9d8f;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.accordion-content.open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.faq-item {
+  transition: background-color 0.2s ease;
+}
+
+.faq-item:has(.accordion-content.open) {
+  background-color: rgba(42, 157, 143, 0.02);
+}
+
+.show-more-btn {
+  color: #2a9d8f;
+  background: linear-gradient(135deg, rgba(42, 157, 143, 0.05) 0%, rgba(42, 157, 143, 0.1) 100%);
+  border: 1px solid rgba(42, 157, 143, 0.2);
+}
+
+.show-more-btn:hover {
+  background: linear-gradient(135deg, rgba(42, 157, 143, 0.1) 0%, rgba(42, 157, 143, 0.15) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.15);
+}
+
+.show-more-btn:hover svg {
+  transform: translateY(2px);
+}
+
+.show-more-btn svg {
+  transition: transform 0.2s ease;
+}
+</style>
