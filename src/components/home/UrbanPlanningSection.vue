@@ -1,16 +1,21 @@
 <template>
-  <section class="mx-auto max-w-7xl px-4 py-8">
+  <section dir="rtl" class="mx-auto max-w-7xl px-4 py-8">
     <div class="mb-8 flex items-center">
       <span class="section-title-bg rounded-r-lg px-6 py-2 text-lg font-bold text-white">
         ثبت درخواست های شهرسازی
       </span>
       <div
+        class="mx-4 h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"
+      ></div>
+      <span class="mx-4 whitespace-nowrap text-sm text-gray-500"
+        >در چه مرحله‌ای از ساخت هستید؟</span
+      >
+      <div
         class="mr-4 h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"
       ></div>
-      <span class="mx-4 text-sm text-gray-500">در چه مرحله‌ای از ساخت هستید؟</span>
     </div>
 
-    <div class="grid grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <!-- Before Construction -->
       <div class="card-hover rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
         <div class="mb-4 flex justify-center">
@@ -423,3 +428,71 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+.section-title-bg {
+  background: linear-gradient(135deg, #2a9d8f 0%, #1f7a6f 100%);
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+}
+
+.icon-box {
+  width: 90px;
+  height: 90px;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: #e5e7eb;
+}
+
+.card-hover:hover .icon-box {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+.sub-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.sub-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(42, 157, 143, 0.05), transparent);
+  transition: right 0.5s ease;
+}
+
+.sub-item:hover::before {
+  right: 100%;
+}
+
+.sub-item:hover svg:last-child {
+  color: currentColor;
+  transform: translateX(-4px);
+}
+
+.sub-item svg {
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .icon-box {
+    width: 70px;
+    height: 70px;
+  }
+}
+</style>

@@ -1,18 +1,21 @@
 <template>
-  <section class="mx-auto max-w-7xl px-4 py-8">
+  <section dir="rtl" class="mx-auto max-w-7xl px-4 py-8">
     <div class="mb-8 flex items-center">
       <span class="section-title-bg rounded-r-lg px-6 py-2 text-lg font-bold text-white">
         پرداخت عوارض
       </span>
       <div
-        class="mr-4 h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"
+        class="mx-4 h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"
       ></div>
-      <span class="mx-4 text-sm text-gray-500">
+      <span class="mx-4 whitespace-nowrap text-sm text-gray-500">
         عوارض ساختمان و کسب‌وکار خود را آنلاین مدیریت کنید
       </span>
+      <div
+        class="mr-4 h-px flex-1 bg-gradient-to-l from-transparent via-[#2a9d8f] to-transparent"
+      ></div>
     </div>
 
-    <div class="grid grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <!-- Renovation Tax -->
       <div
         class="card-hover flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
@@ -109,3 +112,21 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+.section-title-bg {
+  background: linear-gradient(135deg, #2a9d8f 0%, #1f7a6f 100%);
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: #e5e7eb;
+}
+</style>
