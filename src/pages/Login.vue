@@ -154,7 +154,9 @@ const handleLogin = async () => {
               <input v-model="form.remember" type="checkbox" class="accent-[#2a9d8f]" />
               مرا به خاطر بسپار
             </label>
-            <a href="#" class="text-[#2a9d8f] transition hover:underline">فراموشی رمز عبور؟</a>
+            <router-link to="/forgot-password" class="text-[#2a9d8f] transition hover:underline"
+              >فراموشی رمز عبور؟</router-link
+            >
           </div>
 
           <button

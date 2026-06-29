@@ -6,25 +6,23 @@
     <div class="w-full max-w-lg">
       <div class="mb-8 flex justify-center">
         <div class="flex items-center gap-3">
-          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a9d8f]">
             <span class="text-3xl font-bold text-white">ش</span>
           </div>
           <div>
-            <div class="text-2xl font-bold text-primary-800">شهروندیار</div>
+            <div class="text-2xl font-bold text-[#0a2e5c]">شهروندیار</div>
             <div class="text-xs text-gray-500">خدمات هوشمند شهر</div>
           </div>
         </div>
       </div>
 
-      <Card class="!rounded-3xl overflow-hidden border-0 shadow-xl">
-        <template #header>
-          <div class="bg-gradient-to-l from-emerald-600 to-teal-700 px-8 py-6 text-white">
-            <div class="text-xl font-bold">ایجاد حساب کاربری جدید</div>
-            <div class="mt-1 text-sm text-emerald-100">
-              برای دسترسی به خدمات غیرحضوری ثبت نام کنید
-            </div>
+      <div class="overflow-hidden rounded-3xl border-0 bg-white shadow-xl">
+        <div class="bg-gradient-to-l from-emerald-600 to-teal-700 px-8 py-6 text-white">
+          <div class="text-xl font-bold">ایجاد حساب کاربری جدید</div>
+          <div class="mt-1 text-sm text-emerald-100">
+            برای دسترسی به خدمات غیرحضوری ثبت نام کنید
           </div>
-        </template>
+        </div>
 
         <div class="p-8">
           <form @submit.prevent="handleRegister">
@@ -33,11 +31,12 @@
                 <label class="mb-1.5 block text-sm font-medium text-gray-700"
                   >نام و نام خانوادگی</label
                 >
-                <InputText
+                <input
                   v-model="form.fullName"
+                  type="text"
                   placeholder="مثال: علی رضایی"
-                  class="w-full"
-                  :class="{ 'p-invalid': errors.fullName }"
+                  class="w-full rounded-xl border px-4 py-3 text-sm transition focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f] focus:outline-none"
+                  :class="errors.fullName ? 'border-red-400' : 'border-gray-300'"
                 />
                 <small v-if="errors.fullName" class="mt-1 block text-xs text-red-500">{{
                   errors.fullName
@@ -45,12 +44,13 @@
               </div>
               <div>
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">کد ملی</label>
-                <InputText
+                <input
                   v-model="form.nationalId"
+                  type="text"
                   placeholder="۱۰ رقم بدون خط تیره"
-                  class="w-full"
                   maxlength="10"
-                  :class="{ 'p-invalid': errors.nationalId }"
+                  class="w-full rounded-xl border px-4 py-3 text-sm transition focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f] focus:outline-none"
+                  :class="errors.nationalId ? 'border-red-400' : 'border-gray-300'"
                 />
                 <small v-if="errors.nationalId" class="mt-1 block text-xs text-red-500">{{
                   errors.nationalId
@@ -60,12 +60,13 @@
 
             <div class="mt-5">
               <label class="mb-1.5 block text-sm font-medium text-gray-700">شماره موبایل</label>
-              <InputText
+              <input
                 v-model="form.mobile"
+                type="text"
                 placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                class="w-full"
                 maxlength="11"
-                :class="{ 'p-invalid': errors.mobile }"
+                class="w-full rounded-xl border px-4 py-3 text-sm transition focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f] focus:outline-none"
+                :class="errors.mobile ? 'border-red-400' : 'border-gray-300'"
               />
               <small v-if="errors.mobile" class="mt-1 block text-xs text-red-500">{{
                 errors.mobile
@@ -75,30 +76,114 @@
             <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">رمز عبور</label>
-                <Password
-                  v-model="form.password"
-                  placeholder="حداقل ۸ کاراکتر"
-                  class="w-full"
-                  input-class="w-full"
-                  toggle-mask
-                  :feedback="false"
-                  :class="{ 'p-invalid': errors.password }"
-                />
+                <div class="relative">
+                  <input
+                    v-model="form.password"
+                    :type="showPassword ? 'text' : 'password'"
+                    placeholder="حداقل ۸ کاراکتر"
+                    class="w-full rounded-xl border px-4 py-3 pl-12 text-sm transition focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f] focus:outline-none"
+                    :class="errors.password ? 'border-red-400' : 'border-gray-300'"
+                  />
+                  <button
+                    type="button"
+                    class="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400 hover:text-[#2a9d8f]"
+                    @click="showPassword = !showPassword"
+                  >
+                    <svg
+                      v-if="showPassword"
+                      class="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029M6.223 6.223A9.97 9.97 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 3l18 18"
+                      />
+                    </svg>
+                    <svg
+                      v-else
+                      class="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                      />
+                    </svg>
+                  </button>
+                </div>
                 <small v-if="errors.password" class="mt-1 block text-xs text-red-500">{{
                   errors.password
                 }}</small>
               </div>
               <div>
                 <label class="mb-1.5 block text-sm font-medium text-gray-700">تکرار رمز عبور</label>
-                <Password
+                <input
                   v-model="form.confirmPassword"
+                  :type="showConfirmPassword ? 'text' : 'password'"
                   placeholder="تکرار رمز عبور"
-                  class="w-full"
-                  input-class="w-full"
-                  toggle-mask
-                  :feedback="false"
-                  :class="{ 'p-invalid': errors.confirmPassword }"
+                  class="w-full rounded-xl border px-4 py-3 pl-12 text-sm transition focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f] focus:outline-none"
+                  :class="errors.confirmPassword ? 'border-red-400' : 'border-gray-300'"
                 />
+                <button
+                  type="button"
+                  class="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400 hover:text-[#2a9d8f]"
+                  @click="showConfirmPassword = !showConfirmPassword"
+                >
+                  <svg
+                    v-if="showConfirmPassword"
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029M6.223 6.223A9.97 9.97 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 3l18 18"
+                    />
+                  </svg>
+                  <svg v-else class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                </button>
                 <small v-if="errors.confirmPassword" class="mt-1 block text-xs text-red-500">{{
                   errors.confirmPassword
                 }}</small>
@@ -110,32 +195,32 @@
                 v-model="form.acceptTerms"
                 type="checkbox"
                 id="terms"
-                class="mt-0.5 accent-emerald-600"
+                class="mt-0.5 accent-[#2a9d8f]"
               />
               <label for="terms" class="cursor-pointer leading-tight text-gray-600">
-                با ثبت نام، <a href="#" class="text-emerald-600 underline">شرایط و قوانین</a> و
-                <a href="#" class="text-emerald-600 underline">سیاست حریم خصوصی</a> شهروندیار را
+                با ثبت نام، <a href="#" class="text-[#2a9d8f] underline">شرایط و قوانین</a> و
+                <a href="#" class="text-[#2a9d8f] underline">سیاست حریم خصوصی</a> شهروندیار را
                 می‌پذیرم.
               </label>
             </div>
 
-            <Button
+            <button
               type="submit"
-              label="ثبت نام و ورود به سامانه"
-              class="mt-6 w-full !py-3.5 !text-base"
-              :loading="loading"
-              :disabled="!form.acceptTerms"
-            />
+              class="mt-6 w-full rounded-xl bg-[#2a9d8f] py-3.5 text-base font-bold text-white transition hover:bg-[#238b7e] disabled:opacity-60"
+              :disabled="loading || !form.acceptTerms"
+            >
+              {{ loading ? 'در حال ثبت نام...' : 'ثبت نام و ورود به سامانه' }}
+            </button>
           </form>
 
           <div class="mt-6 text-center text-sm text-gray-600">
             قبلاً ثبت نام کرده‌اید؟
-            <router-link to="/login" class="font-semibold text-emerald-600 hover:text-emerald-700"
+            <router-link to="/login" class="font-semibold text-[#2a9d8f] hover:underline"
               >وارد شوید</router-link
             >
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   </div>
 </template>
@@ -144,10 +229,6 @@
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'primevue/usetoast'
-import Card from 'primevue/card'
-import InputText from 'primevue/inputtext'
-import Password from 'primevue/password'
-import Button from 'primevue/button'
 
 defineOptions({
   name: 'AuthRegisterPage',
@@ -174,6 +255,8 @@ const errors = reactive({
 })
 
 const loading = ref(false)
+const showPassword = ref(false)
+const showConfirmPassword = ref(false)
 
 function validateForm() {
   let isValid = true
@@ -260,13 +343,5 @@ const handleRegister = async () => {
 
 .font-vazir {
   font-family: 'Vazirmatn', sans-serif;
-}
-
-:deep(.p-inputtext.p-invalid) {
-  border-color: #ef4444;
-}
-
-:deep(.p-password.p-invalid .p-inputtext) {
-  border-color: #ef4444;
 }
 </style>
