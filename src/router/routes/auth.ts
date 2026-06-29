@@ -17,6 +17,14 @@ const routes: RouteRecordRaw[] = [
       title: 'ثبت نام در شهروندیار',
     },
   },
+  {
+    path: '/forgot-password',
+    name: 'forgot-password',
+    component: () => import('@/pages/ForgotPassword.vue'),
+    meta: {
+      title: 'فراموشی رمز عبور',
+    },
+  },
 ]
 
 export default routes
