@@ -2,10 +2,10 @@
   <header class="bg-white shadow-sm">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
       <div class="flex items-center gap-3">
-        <div class="text-right">
+        <router-link to="/" class="text-right">
           <h1 class="text-3xl font-bold text-[#2a9d8f]" style="font-size: 2rem">شهروندیار</h1>
           <p class="text-sm text-gray-500">خدمتگزار هوشمند شهر</p>
-        </div>
+        </router-link>
       </div>
 
       <div class="mx-8 max-w-xl flex-1">
