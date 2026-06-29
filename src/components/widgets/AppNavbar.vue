@@ -67,7 +67,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <template>
-  <nav class="nav-bg relative text-white" data-nav-root>
+  <nav dir="rtl" class="nav-bg relative text-white" data-nav-root>
     <div class="mx-auto max-w-7xl px-4">
       <div class="flex h-12 items-center justify-between text-sm">
         <div class="flex items-center gap-2">
@@ -86,25 +86,9 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
               />
             </svg>
           </button>
-
-          <button
-            type="button"
-            class="hidden items-center gap-2 rounded-lg px-3 py-2 transition hover:bg-white/10 lg:flex"
-            @click.stop="toggleMega"
-          >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-            <span class="text-xs">منوی خدمات</span>
-          </button>
         </div>
 
-        <div class="hidden flex-1 items-center justify-end gap-1 overflow-x-auto lg:flex">
+        <div class="hidden flex-1 items-center justify-start gap-1 overflow-x-auto lg:flex">
           <template v-for="item in navItems" :key="item.to">
             <button
               v-if="item.hasMega"
@@ -122,6 +106,20 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
                 />
               </svg>
               <span>{{ item.label }}</span>
+              <svg
+                class="h-3 w-3 transition-transform duration-200"
+                :class="{ 'rotate-180': megaOpen }"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
             </button>
             <router-link
               v-else
@@ -180,38 +178,55 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
     >
       <div v-if="mobileOpen" class="border-t border-white/10 bg-[#083057] lg:hidden">
         <div class="mx-auto max-w-7xl space-y-1 px-4 py-3">
-          <router-link
-            v-for="item in navItems"
-            :key="item.to"
-            :to="item.to"
-            class="flex items-center gap-2 rounded-lg px-3 py-2.5 transition hover:bg-white/10"
-            @click="closeMenus"
-          >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                :d="item.icon"
-              />
-            </svg>
-            <span>{{ item.label }}</span>
-          </router-link>
-          <button
-            type="button"
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 transition hover:bg-white/10"
-            @click.stop="toggleMega"
-          >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-            <span>نمایش همه درخواست‌ها</span>
-          </button>
+          <template v-for="item in navItems" :key="item.to">
+            <button
+              v-if="item.hasMega"
+              type="button"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 transition hover:bg-white/10"
+              :class="{ 'bg-white/15 font-medium': megaOpen }"
+              @click.stop="toggleMega"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  :d="item.icon"
+                />
+              </svg>
+              <span>{{ item.label }}</span>
+              <svg
+                class="mr-auto h-3 w-3 transition-transform duration-200"
+                :class="{ 'rotate-180': megaOpen }"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <router-link
+              v-else
+              :to="item.to"
+              class="flex items-center gap-2 rounded-lg px-3 py-2.5 transition hover:bg-white/10"
+              @click="closeMenus"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  :d="item.icon"
+                />
+              </svg>
+              <span>{{ item.label }}</span>
+            </router-link>
+          </template>
         </div>
       </div>
     </Transition>
